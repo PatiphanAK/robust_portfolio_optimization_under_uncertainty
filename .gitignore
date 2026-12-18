@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Exp 2 downloads and run caches (large, regenerable)
+exp2/data/
+exp2/runs/**/cache/
