@@ -1,7 +1,7 @@
 {
-  "config_fingerprint": "f12e70c249",
+  "config_fingerprint": "e6e57fde2e",
   "data_hash": "0b74762160",
-  "git_commit": "f7ed96d",
+  "git_commit": "9eb2b22",
   "git_dirty_code": true,
   "config": {
     "source": "yahoo",
@@ -61,24 +61,24 @@
       0.95
     ],
     "poss_mc_draws": 400000,
-    "cap": 0.4,
+    "cap": 0.3,
     "l2_grid": [
-      0.0001,
-      0.0003162278,
       0.001,
       0.0031622777,
       0.01,
       0.0316227766,
-      0.1
+      0.1,
+      0.316227766,
+      1.0
     ],
     "turn_grid": [
-      0.0001,
-      0.0003162278,
       0.001,
       0.0031622777,
       0.01,
       0.0316227766,
-      0.1
+      0.1,
+      0.316227766,
+      1.0
     ],
     "tune_every": 52,
     "tune_lookback": 52,
@@ -157,54 +157,54 @@
     "Wass x2": 0,
     "Poss-B": 0,
     "Poss-A": 0,
-    "L2 g=0.0001": 0,
-    "L2 g=0.000316228": 0,
     "L2 g=0.001": 0,
     "L2 g=0.00316228": 0,
     "L2 g=0.01": 0,
     "L2 g=0.0316228": 0,
     "L2 g=0.1": 0,
-    "Turn tau=0.0001": 0,
-    "Turn tau=0.000316228": 0,
+    "L2 g=0.316228": 0,
+    "L2 g=1": 0,
     "Turn tau=0.001": 0,
     "Turn tau=0.00316228": 0,
     "Turn tau=0.01": 0,
     "Turn tau=0.0316228": 0,
-    "Turn tau=0.1": 0
+    "Turn tau=0.1": 0,
+    "Turn tau=0.316228": 0,
+    "Turn tau=1": 0
   },
   "inaccurate_solves": {
     "Nominal": 0,
     "Wass x0.2": 0,
     "Wass x1": 0,
-    "Poss-B-cap": 1,
+    "Poss-B-cap": 0,
     "Nominal-cap": 0,
     "Nominal-LW": 0,
     "Wass x0.5": 0,
     "Wass x2": 0,
     "Poss-B": 0,
     "Poss-A": 0,
-    "L2 g=0.0001": 0,
-    "L2 g=0.000316228": 0,
     "L2 g=0.001": 0,
     "L2 g=0.00316228": 0,
     "L2 g=0.01": 0,
     "L2 g=0.0316228": 0,
     "L2 g=0.1": 0,
-    "Turn tau=0.0001": 0,
-    "Turn tau=0.000316228": 0,
+    "L2 g=0.316228": 0,
+    "L2 g=1": 0,
     "Turn tau=0.001": 0,
     "Turn tau=0.00316228": 0,
     "Turn tau=0.01": 0,
     "Turn tau=0.0316228": 0,
-    "Turn tau=0.1": 0
+    "Turn tau=0.1": 0,
+    "Turn tau=0.316228": 0,
+    "Turn tau=1": 0
   },
   "best_regulariser_H2": "Turn-tuned",
   "corr_net_M0_M1": 0.9575299371736566,
   "seconds": {
-    "forecasts": 33.22388958930969,
-    "decisions": 790.7993738651276,
-    "evaluation": 2.056781053543091,
-    "total": 826.1326711177826,
-    "mean_sec_per_decision": 0.6638832320494376
+    "forecasts": 0.01499032974243164,
+    "decisions": 773.8735194206238,
+    "evaluation": 2.0465972423553467,
+    "total": 775.987223148346,
+    "mean_sec_per_decision": 0.6496667001149317
   }
 }

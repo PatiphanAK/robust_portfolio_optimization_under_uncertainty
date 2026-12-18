@@ -31,7 +31,7 @@ def git_state():
     try:
         c = subprocess.check_output(["git", "rev-parse", "--short", "HEAD"], cwd=e2_paths.ROOT,
                                     stderr=subprocess.DEVNULL).decode().strip()
-        dirty = subprocess.check_output(["git", "status", "--porcelain", "--", "exp1", "exp2/src",
+        dirty = subprocess.check_output(["git", "status", "--porcelain", "--untracked-files=no", "--", "exp1", "exp2/src",
                                          "exp2/exp2.py", "exp2/exp2.ipynb"], cwd=e2_paths.ROOT,
                                         stderr=subprocess.DEVNULL).decode().strip()
         return c, bool(dirty)

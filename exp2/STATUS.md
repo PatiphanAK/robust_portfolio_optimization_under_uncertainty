@@ -55,7 +55,7 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 - **Yahoo replication** (non-confirmatory, already-used sample, do not cite as evidence): H1 one-sided p = 0.030, Holm 0.090; nothing rejected. Untracked Exp 1 outputs from today are in `exp1/{data,cache,results}` and are not committed.
 
 ## 6. What you need to decide, then how to launch
-**Update 2026-12-18:** you set cap = 0.30 and widened the grid to 1e-3..1. The replication outputs in `exp2/runs/replication_yahoo/` used the old cap and grid.
+**Update 2026-12-18:** you set cap = 0.30 and widened the grid to 1e-3..1. The Yahoo replication was re-run with these settings (config `e6e57fde2e`). Results are non-confirmatory: H1 p = 0.030 (Holm 0.090), H2 0.91, H3 0.22 (Holm 0.45); nothing is rejected. The L2 tuner still chooses g = 1 (the new upper edge) in 43% of weeks and g = 0.001 (the lower edge) in 26%. The τ choices are spread over the grid.
 
 Still to decide: open decisions 2-4 (H2 form, French 12 vs 30, keep M7). Also decide:
 - the H2 comparator rule (ex-post best vs a fixed choice);
