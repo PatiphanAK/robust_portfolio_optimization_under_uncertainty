@@ -69,7 +69,7 @@ class Config2:
     cap: float = 0.30                         # decision 1, decided 2026-12-18: 0.30 (M3 Poss-B-cap, M4 Nominal-cap)
 
     # ---------------- tuned baselines (M5 L2, M6 turnover)
-    # grids decided 2026-12-18: 7 log-spaced values 1e-3 .. 1 (was 1e-4 .. 1e-1; upper edge was binding)
+    # grids decided 2026-12-18 and kept for the freeze: 7 log-spaced values 1e-3 .. 1 (was 1e-4 .. 1e-1)
     l2_grid: tuple = _logspace7(-3, 0)        # g in g*||w||_2^2
     turn_grid: tuple = _logspace7(-3, 0)      # tau in tau*||w - w_prev_drifted||_1
     tune_every: int = 52                      # re-pick every 52 decisions

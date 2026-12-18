@@ -26,7 +26,7 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 ## 4. Decisions I made alone
 1. **New code only in `exp2/src`**: it imports the Exp 1 modules and subclasses the Exp 1 models, so Hard Rule 2 holds by construction.
 2. **Seed 20261112 and ε bootstrap B = 100**, as in Exp 1 (the notebook used 20261218 and 200). Reason: "ε₀ rule as Exp 1", and with these the replication reproduces Exp 1.
-3. **Tuning grid** for g and τ: originally logspace(1e-4, 1e-1, 7) from the draft notebook. **Update 2026-12-18 (your decision): logspace(1e-3, 1, 7) for both.**
+3. **Tuning grid** for g and τ: originally logspace(1e-4, 1e-1, 7) from the draft notebook. **Update 2026-12-18 (your decision): logspace(1e-3, 1, 7) for both.** **Kept as final for the freeze (your decision, 2026-12-18)**, despite the L2 edge picks.
    - The middle value is used for the first 52 weeks, and ties go to the smaller penalty.
    - Each grid value runs as its own weekly path, and switching paths costs real turnover.
 4. **H1 and H3 one-sided, H2 two-sided**, following the design's ">" and "≠". The one-sided p is p₂/2 from the repo's two-sided test.
@@ -55,7 +55,7 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 - **Yahoo replication** (non-confirmatory, already-used sample, do not cite as evidence): H1 one-sided p = 0.030, Holm 0.090; nothing rejected. Untracked Exp 1 outputs from today are in `exp1/{data,cache,results}` and are not committed.
 
 ## 6. What you need to decide, then how to launch
-**Update 2026-12-18:** you set cap = 0.30 and widened the grid to 1e-3..1. The Yahoo replication was re-run with these settings (config `e6e57fde2e`). Results are non-confirmatory: H1 p = 0.030 (Holm 0.090), H2 0.91, H3 0.22 (Holm 0.45); nothing is rejected. The L2 tuner still chooses g = 1 (the new upper edge) in 43% of weeks and g = 0.001 (the lower edge) in 26%. The τ choices are spread over the grid.
+**Update 2026-12-18:** you set cap = 0.30 and widened the grid to 1e-3..1. The Yahoo replication was re-run with these settings (config `e6e57fde2e`). Results are non-confirmatory: H1 p = 0.030 (Holm 0.090), H2 0.91, H3 0.22 (Holm 0.45); nothing is rejected. The L2 tuner still chooses g = 1 (the new upper edge) in 43% of weeks and g = 0.001 (the lower edge) in 26%. The τ choices are spread over the grid. You decided to keep the 1e-3..1 grid for the freeze.
 
 Still to decide: open decisions 2-4 (H2 form, French 12 vs 30, keep M7). Also decide:
 - the H2 comparator rule (ex-post best vs a fixed choice);

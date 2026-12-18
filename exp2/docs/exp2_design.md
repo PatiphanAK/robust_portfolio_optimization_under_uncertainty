@@ -80,6 +80,8 @@ Decision 1 is settled (cap 0.30, 2026-12-18). Decisions 2-4 are still at their d
   decisions 52, 104, …; ties go to the smaller penalty. Each grid value is its own weekly path (M6 penalises turnover against
   that path's drifted weights), and switching paths costs real turnover. In the Yahoo replication, g = 0.1 (the grid's upper edge)
   was chosen in 52% of weeks with the old grid, which is why it was widened.
+  With 1e-3..1 the L2 tuner still picks an edge (g = 1 in 43% of weeks, g = 0.001 in 26%);
+  **kept as final for the freeze (decided 2026-12-18)**; edge choices are reported, not re-tuned.
 - H2 comparator = the better of M5/M6 by OOS net Sharpe (tie: M6), as drafted. This uses OOS data, unlike the "ex-ante rule" wording.
 - Regime dates: 1937-03-01..1938-06-30, 1973-01-01..1974-12-31, 1987-08-01..1987-12-31, 2000-03-01..2002-10-31.
 - M7: residual covariance shrunk to μI (Ledoit-Wolf 2004); residuals are linearly rescaled to that covariance, with the mean kept.
