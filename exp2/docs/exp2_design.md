@@ -60,3 +60,57 @@ Config + code frozen in git before OOS; data period disjoint from Exp 1; tuning 
 2. H2 form: vs differently-penalised baselines (current) OR rule-based eps vs CV-tuned eps for the same norm.
 3. Primary universe: French 12 (current, best GICS match) vs 30 industries.
 4. Include M7 or drop to reduce model count.
+
+## Pre-freeze status (2026-12-18, branch `exp2`, tag `exp2-freeze-candidate`; NOT frozen)
+Implementation: `exp2/src/` (imports the unchanged Exp 1 modules in `exp1/src/`), config `exp2/src/e2_config.py`,
+entry point `exp2/exp2.ipynb` (paired `exp2/exp2.py`). Details: `exp2/REPO_MAP.md`, `exp2/STATUS.md`.
+The open decisions above are left at their draft defaults (French 12, cap 0.40, H2 vs differently penalised baselines, keep M7).
+
+**Conventions taken from the Exp 1 code** (used unchanged in Exp 2)
+- Objective λ·F1 + (1−λ)·F2 + 1e-6‖w‖², F1 = expected loss, F2 = CVaR₀.₀₅ of loss (λ = 0 means pure CVaR). Primary λ = 0.5.
+- Turnover Σ|w_t − w̃_{t−1}| against the drifted previous weights (first week vs 1/N); cost one-way on the full sum, net = gross − bp·turnover.
+- Poss-B cuts: Mahalanobis distance from z = 0 with inv(cov(Z)), cut k = ceil((1−γ_k)N) most central scenarios, p(C_k) ≥ 1−γ_k, LP dual.
+- Sharpe test: Ledoit-Wolf delta method, Bartlett HAC, Newey-West lag floor(4(T/100)^{2/9}), no prewhitening, two-sided p
+  (Exp 2 uses one-sided p = p₂/2 for the ">" hypotheses H1/H3); Holm.
+- HV: one OOS point per λ (gross), min-max normalised jointly over the main fronts, ref (1.1, 1.1); stationary bootstrap B = 500, block 8.
+- ε₀ and κ are updated on refit weeks only; seed 20261112 (as Exp 1).
+
+**Implementation choices not fixed by this design** (to confirm before freezing)
+- Tuning grids for M5 (g) and M6 (τ): 7 values, logspace(1e-4, 1e-1). Before 52 weeks of history: middle value. Re-pick at
+  decisions 52, 104, …; ties go to the smaller penalty. Each grid value is its own weekly path (M6 penalises turnover against
+  that path's drifted weights), and switching paths costs real turnover. In the Yahoo replication, g = 0.1 (the grid's upper edge)
+  was chosen in 52% of weeks, so the grid may be too narrow.
+- H2 comparator = the better of M5/M6 by OOS net Sharpe (tie: M6), as drafted. This uses OOS data, unlike the "ex-ante rule" wording.
+- Regime dates: 1937-03-01..1938-06-30, 1973-01-01..1974-12-31, 1987-08-01..1987-12-31, 2000-03-01..2002-10-31.
+- M7: residual covariance shrunk to μI (Ledoit-Wolf 2004); residuals are linearly rescaled to that covariance, with the mean kept.
+- French weeks: Σ log(1 + r_day) per W-FRI week; a week without trading is dropped (1933-03-10); the partial week after 2003-12-31 is dropped.
+  The sample has 4,043 weeks (1926-07-02..2003-12-26) and 3,783 OOS decisions (first OOS week 1931-06-26).
+- All Exp 2 solves are cold (warm_start = False), so results do not depend on solve order. Resume is exact, and λ = 0.5 results
+  are identical with or without `RUN_FRONT`.
+
+**Checks**
+- Exp 1 byte-identical: no line under `exp1/` changed, Exp 1 config fingerprint still 813f008d8d, and `run_exp1.py --synthetic`
+  from an empty cache gives byte-identical tables and figures before and after: PASS.
+- Tests: `pytest exp2/tests`: 20 passed, 1 skipped (optional sklearn cross-check). This includes Exp 1 `tests.py`,
+  `verification/run_all.py` and `test_data.py`.
+- Synthetic smoke test with SIGKILL during forecasts and during decisions, then resume: all tables byte-identical to an uninterrupted run (PASS).
+- French loader (download + parse only, no model run): 12 and 30 industries, 0 NaN.
+- Yahoo replication (non-confirmatory, already-used sample): Nominal, Wass ×0.2/0.5/1/2, Poss-A, Poss-B and 1/N reproduce the
+  Exp 1 code run on the same data to 4 decimals.
+
+**Power** (Exp 1 HAC test, T = 3,800, 500 reps, normal returns, comparator Sharpe 0.55; one-sided, rejection at α/3 = Holm worst case / at α = Holm best case)
+
+| ΔSharpe | ρ = 0.80 | ρ = 0.90 | ρ = 0.95 |
+|---|---|---|---|
+| 0.15 | 0.48 / 0.66 | 0.76 / 0.89 | 0.97 / 0.99 |
+| 0.10 | 0.22 / 0.39 | 0.38 / 0.58 | 0.72 / 0.87 |
+
+With t₅ returns at ρ = 0.9 the values are about the same (0.74 / 0.40 at α/3), and the size at ΔSharpe = 0 is 0.012 at α/3 and 0.052 at α.
+Observed corr(net M0, net M1) on the Exp 1 sample is 0.958. At ρ ≈ 0.95, power is ≥ 0.6 for both effect sizes. Power is below 0.6
+if ΔSharpe = 0.10 and ρ ≤ 0.9, or if ρ = 0.8. The co-primary rule in "Power check" is left to the user.
+
+**Runtime estimate (French 12, 1 thread):** about 17–22 min with `RUN_FRONT=False`, or 47–60 min with `RUN_FRONT=True`.
+French 30 takes about 2–3 times as long. Checkpoints every 200 decisions (see `exp2/runs/runtime_estimate.md`).
+
+**Confirmatory command** (only after the open decisions are settled and the freeze commit exists; run from `exp2/`):
+`source runs/thread_env.sh && source ../.venv/bin/activate && nohup papermill exp2.ipynb runs/french12_confirmatory.ipynb -p SOURCE french12 -p RUN_FRONT True -p CAP 0.40 -p OUT_DIR runs/french12_confirmatory --log-output > runs/french12_confirmatory.log 2>&1 &`
