@@ -78,6 +78,7 @@ def run(cfg: Config2, out: Path | None = None, refresh=False, synthetic_weeks=60
         fc, n_fail = run_forecasts_ckpt(R, base, cache / f"{fkey}.ckpt.pkl", fkey,
                                         cfg.checkpoint_every, verbose, stop_after)
         _save(fpath, (fc, n_fail))
+        (cache / f"{fkey}.ckpt.pkl").unlink(missing_ok=True)       # superseded by the final cache
     t_fc = time.time() - t0
 
     # decisions: keyed by config fingerprint + data
@@ -91,6 +92,7 @@ def run(cfg: Config2, out: Path | None = None, refresh=False, synthetic_weeks=60
         print("[2/3] portfolio decisions", flush=True)
         W, info = run_backtest2(R, fc, cfg, cache / f"{key}.ckpt.pkl", key, verbose, stop_after)
         _save(wpath, (W, info))
+        (cache / f"{key}.ckpt.pkl").unlink(missing_ok=True)
     t_bt = time.time() - t0
 
     print("[3/3] evaluation", flush=True)

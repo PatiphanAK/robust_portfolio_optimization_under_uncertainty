@@ -1,0 +1,31 @@
+{
+  "A_returncode": 0,
+  "A_seconds": 82.3,
+  "B_returncode": 0,
+  "B_killed_twice": true,
+  "B_resumed_forecasts": true,
+  "B_resumed_decisions": true,
+  "identical": {
+    "table_ci_vs_nominal.csv": true,
+    "table_hypotheses.csv": true,
+    "table_perf.csv": true,
+    "table_regimes.csv": true,
+    "tuning_choices.csv": true,
+    "table_perf.tex": true,
+    "table_hypotheses.tex": true,
+    "decision_log.csv (without timing)": true,
+    "run_meta.config_fingerprint": true,
+    "run_meta.data_hash": true,
+    "run_meta.bad_solves": true,
+    "run_meta.decisions": true
+  },
+  "PASS": true,
+  "timing_A": {
+    "forecasts": 11.46780514717102,
+    "decisions": 69.57399678230286,
+    "evaluation": 0.3086528778076172,
+    "total": 81.38705492019653,
+    "mean_sec_per_decision": 0.23169215122858683
+  },
+  "decisions": 300
+}

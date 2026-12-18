@@ -1,0 +1,18 @@
+Exp 1 byte-identical check: run_exp1.py --synthetic from an empty cache
+baseline commit 5043830 (before any Exp 2 change) vs after commit f7ed96d
+git diff 489fe70..HEAD -- exp1/ : 0 lines
+IDENTICAL fig_eps0.png
+IDENTICAL fig_oos_front.png
+IDENTICAL fig_wealth.png
+IDENTICAL front_spread.csv
+DIFFERENT run_meta.json
+IDENTICAL table_front_main.tex
+IDENTICAL table_perf_all.tex
+IDENTICAL table_perf_main.tex
+IDENTICAL table_regimes.csv
+IDENTICAL table_regimes_cvar.tex
+IDENTICAL table_regimes_sharpe.tex
+IDENTICAL table_summary_all.csv
+IDENTICAL table_summary_main.csv
+run_meta.json identical except git_commit
+IDENTICAL cache/forecasts.npz

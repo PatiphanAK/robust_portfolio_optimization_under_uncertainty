@@ -1,0 +1,313 @@
+[PASS] no look-ahead in forecasts 
+[PASS] Wasserstein eps=0 == nominal 
+[PASS] Wasserstein monotone in eps 
+[PASS] Wass eps=0.0 lam=0.0 solver == formula (0.0167735 vs 0.0167735, optimal)
+[PASS] Wass eps=0.0 lam=0.5 solver == formula (0.00700412 vs 0.00700412, optimal)
+[PASS] Wass eps=0.0 lam=1.0 solver == formula (-0.00628614 vs -0.00628614, optimal)
+[PASS] Wass eps=0.3 lam=0.0 solver == formula (0.0828187 vs 0.0828187, optimal)
+[PASS] Wass eps=0.3 lam=0.5 solver == formula (0.0417614 vs 0.0417614, optimal)
+[PASS] Wass eps=0.3 lam=1.0 solver == formula (-0.00047918 vs -0.00047918, optimal)
+[PASS] Poss-B empirical p is admissible 
+[PASS] Poss-B lam=0.0 dual == primal (0.0188863 vs 0.0188863, optimal)
+[PASS] Poss-B lam=0.5 dual == primal (0.0166334 vs 0.0166334, optimal)
+[PASS] Poss-B lam=1.0 dual == primal (0.0138943 vs 0.0138943, optimal)
+[PASS] Poss-B worst case >= nominal E -0.00177->0.03144, CVaR 0.03587->0.05008
+[PASS] Poss-A kappa_E vs MC 2.7429 vs 2.7416
+[PASS] Poss-A kappa_C vs MC 6.2236 vs 6.2507
+[PASS] Poss-A solver == formula 
+[PASS] weights on simplex 
+[PASS] eps base finite > 0 1.076
+[PASS] HV 2-D exact 
+[PASS] Sharpe test identical series 
+[PASS] Sharpe test size ~5% under H0 0.057
+[PASS] is_conv_func sanity: ||w||^2 convex, -||w||^2 not 
+[PASS] Wass F1 convex (Hessian PSD) min eig -1.05e-10
+[PASS] Poss-A F1 convex (Hessian PSD) min eig -1.49e-09
+[PASS] Wass F2 convex (Hessian PSD) min eig 1.15e-09
+[PASS] Poss-A F2 convex (Hessian PSD) min eig -5.24e-09
+
+ALL PASS
+EXIT=0
+
+########## check_optimizer
+
+== 1. global optimality (solution beats random feasible portfolios)
+[PASS] nominal lam=0.0 optimal (g*=0.0167735, best random=0.0180322, optimal)
+[PASS] nominal lam=0.5 optimal (g*=0.00700412, best random=0.00775078, optimal)
+[PASS] nominal lam=1.0 optimal (g*=-0.00628614, best random=-0.00628614, optimal)
+[PASS] wass lam=0.0 optimal (g*=0.0828187, best random=0.0870969, optimal)
+[PASS] wass lam=0.5 optimal (g*=0.0417614, best random=0.043897, optimal)
+[PASS] wass lam=1.0 optimal (g*=-0.00047918, best random=-5.81852e-05, optimal)
+[PASS] possA lam=0.0 optimal (g*=0.0630419, best random=0.0676635, optimal)
+[PASS] possA lam=0.5 optimal (g*=0.0447079, best random=0.0480719, optimal)
+[PASS] possA lam=1.0 optimal (g*=0.026346, best random=0.028315, optimal)
+[PASS] possB lam=0.0 optimal (g*=0.0188863, best random=0.0276589, optimal)
+[PASS] possB lam=0.5 optimal (g*=0.0166334, best random=0.0237877, optimal)
+[PASS] possB lam=1.0 optimal (g*=0.0138943, best random=0.0180401, optimal)
+
+== 2. Pareto front monotone in lambda (F1 non-increasing, F2 non-decreasing)
+[PASS] nominal front monotone (max dF1=-2.00e-05, min dF2=1.77e-07)
+[PASS] wass front monotone (max dF1=-7.24e-06, min dF2=4.00e-07)
+[PASS] possA front monotone (max dF1=-1.65e-06, min dF2=2.00e-07)
+[PASS] possB front monotone (max dF1=1.67e-11, min dF2=-3.65e-11)
+
+== 3. Poss-A solver == closed form at every lambda
+[PASS] Poss-A solver == formula, all lambdas (max err 4.46e-14)
+
+== 4. production ridge changes the objective only negligibly
+[PASS] nominal ridge=1e-06 gap (gaps 9.2e-13..1.1e-11)
+[PASS] wass ridge=1e-06 gap (gaps -1.7e-13..1.1e-10)
+[PASS] possA ridge=1e-06 gap (gaps -3.6e-11..-1.3e-11)
+[PASS] possB ridge=1e-06 gap (gaps 8.2e-13..2.7e-11)
+
+########## check_robust
+
+== 5. Wasserstein closed form is attained and is an upper bound
+[PASS] [w0] F1 attained by translation (0.00332269 vs 0.00332269)
+[PASS] [w0] translation has W1 = eps 
+[PASS] [w0] F2 attained by tail shift (0.118992 vs 0.118992)
+[PASS] [w0] tail shift has W1 <= eps 
+[PASS] [w0] random ball members <= closed form (E -0.0008022<=0.003323, CVaR 0.0316<=0.119)
+[PASS] [w1] F1 attained by translation (0.00205113 vs 0.00205113)
+[PASS] [w1] translation has W1 = eps 
+[PASS] [w1] F2 attained by tail shift (0.11904 vs 0.11904)
+[PASS] [w1] tail shift has W1 <= eps 
+[PASS] [w1] random ball members <= closed form (E -0.001943<=0.002051, CVaR 0.03197<=0.119)
+[PASS] [w2] F1 attained by translation (0.00274602 vs 0.00274602)
+[PASS] [w2] translation has W1 = eps 
+[PASS] [w2] F2 attained by tail shift (0.124181 vs 0.124181)
+[PASS] [w2] tail shift has W1 <= eps 
+[PASS] [w2] random ball members <= closed form (E -0.00188<=0.002746, CVaR 0.02772<=0.1242)
+
+== 6. possibility cuts nested and consistent
+[PASS] b == 1 - gamma 
+[PASS] cut sizes == ceil((1-gamma) N) 
+[PASS] cuts nested 
+[PASS] possibility pi decreasing in distance, in (0,1] 
+[PASS] each cut = most central scenarios 
+[PASS] cuts invariant to residual scale 
+
+== 7. elliptical kappas
+[PASS] nu=3 kappa_C >= kappa_E > 0 (2.3281, 7.8874)
+[PASS] nu=6 kappa_C >= kappa_E > 0 (2.7429, 6.2236)
+[PASS] nu=30 kappa_C >= kappa_E > 0 (2.8920, 4.7834)
+[PASS] nu->inf: kappa_E -> E[chi_d] (2.91798 vs 2.91798)
+[PASS] nu->inf: kappa_C -> CVaR(chi_d) (4.44560 vs 4.44560)
+[PASS] kappa_E increasing in dimension 
+[PASS] kappa_C decreasing in nu (heavier tail -> larger) 
+
+########## check_backtest
+
+== 8. return timing: weights at week i earn returns of week i+1
+[PASS] gross[t] == w_t . r_{i_t + 1} 
+[PASS] gross does not use same-week returns 
+
+== 9. turnover and cost on a hand-worked 2-asset example
+[PASS] gross by hand 
+[PASS] turnover by hand (drifted weights) [0.       0.5      0.061538]
+[PASS] net = gross - 10bp * turnover 
+[PASS] 1/N turnover by hand 
+
+== 10. end-to-end mini backtest: solve health, feasibility, look-ahead
+[PASS] no failed solves {'Nominal': 0, 'Wass x0.2': 0, 'Wass x1': 0, 'Poss-A': 0, 'Poss-B': 0}
+[PASS] inaccurate solves tracked {'Nominal': 0, 'Wass x0.2': 0, 'Wass x1': 0, 'Poss-A': 0, 'Poss-B': 0}
+[PASS] all weights finite, on simplex 
+[PASS] evaluation date strictly after decision date 
+[PASS] decision 0 weights unchanged by future returns 
+[PASS] look-ahead test has power (decision 1 does change) 
+
+61 passed, 0 failed in 8s
+ALL PASS
+EXIT=0
+test_audit_detects_empty_and_missing_columns (__main__.TestCache.test_audit_detects_empty_and_missing_columns) ... ok
+test_corrupt_cache_recovers_only_bad_tickers (__main__.TestCache.test_corrupt_cache_recovers_only_bad_tickers) ... cache problems:
+  XLE: no prices (empty or all-NaN column)
+  XLF: no prices (empty or all-NaN column)
+  XLI: no prices (empty or all-NaN column)
+  XLP: no prices (empty or all-NaN column)
+  XLV: no prices (empty or all-NaN column)
+  XLY: no prices (empty or all-NaN column)
+recovering ['XLE', 'XLF', 'XLI', 'XLP', 'XLV', 'XLY']
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_failed_recovery_leaves_cache_unchanged (__main__.TestCache.test_failed_recovery_leaves_cache_unchanged) ... cache problems:
+  XLE: no prices (empty or all-NaN column)
+  XLF: no prices (empty or all-NaN column)
+  XLI: no prices (empty or all-NaN column)
+  XLP: no prices (empty or all-NaN column)
+  XLV: no prices (empty or all-NaN column)
+  XLY: no prices (empty or all-NaN column)
+recovering ['XLE', 'XLF', 'XLI', 'XLP', 'XLV', 'XLY']
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: attempt 1: ConnectionError: simulated rate limit -> retry in 2s
+  XLP: attempt 2: ConnectionError: simulated rate limit -> retry in 4s
+  XLP: attempt 3: ConnectionError: simulated rate limit -> retry in 8s
+  XLP: attempt 4: ConnectionError: simulated rate limit -> retry in 16s
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_unreadable_cache_redownloads (__main__.TestCache.test_unreadable_cache_redownloads) ... cache problems:
+  XLB: column missing
+  XLE: column missing
+  XLF: column missing
+  XLI: column missing
+  XLK: column missing
+  XLP: column missing
+  XLU: column missing
+  XLV: column missing
+  XLY: column missing
+recovering ['XLB', 'XLE', 'XLF', 'XLI', 'XLK', 'XLP', 'XLU', 'XLV', 'XLY']
+  XLB: 7260 closes 1999-01-01 .. 2026-10-29
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLK: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLU: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_valid_cache_not_redownloaded (__main__.TestCache.test_valid_cache_not_redownloaded) ... ok
+test_all_nan_ticker_rejected (__main__.TestDownload.test_all_nan_ticker_rejected) ...   XLB: 7260 closes 1999-01-01 .. 2026-10-29
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLK: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLU: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: attempt 1: XLV: no prices (empty or all-NaN column) -> retry in 2s
+  XLV: attempt 2: XLV: no prices (empty or all-NaN column) -> retry in 4s
+  XLV: attempt 3: XLV: no prices (empty or all-NaN column) -> retry in 8s
+  XLV: attempt 4: XLV: no prices (empty or all-NaN column) -> retry in 16s
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_empty_ticker_retries_then_fails_without_writing (__main__.TestDownload.test_empty_ticker_retries_then_fails_without_writing) ...   XLB: 7260 closes 1999-01-01 .. 2026-10-29
+  XLE: attempt 1: XLE: no prices (empty or all-NaN column) -> retry in 2s
+  XLE: attempt 2: XLE: no prices (empty or all-NaN column) -> retry in 4s
+  XLE: attempt 3: XLE: no prices (empty or all-NaN column) -> retry in 8s
+  XLE: attempt 4: XLE: no prices (empty or all-NaN column) -> retry in 16s
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLK: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLU: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_partial_history_rejected (__main__.TestDownload.test_partial_history_rejected) ...   XLB: 7260 closes 1999-01-01 .. 2026-10-29
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLK: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLU: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: attempt 1: XLY: history ends 2010-06-30, expected near 2026-10-30 -> retry in 2s
+  XLY: attempt 2: XLY: history ends 2010-06-30, expected near 2026-10-30 -> retry in 4s
+  XLY: attempt 3: XLY: history ends 2010-06-30, expected near 2026-10-30 -> retry in 8s
+  XLY: attempt 4: XLY: history ends 2010-06-30, expected near 2026-10-30 -> retry in 16s
+ok
+test_success_writes_all_nine (__main__.TestDownload.test_success_writes_all_nine) ...   XLB: 7260 closes 1999-01-01 .. 2026-10-29
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLK: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLU: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_transient_failures_recover (__main__.TestDownload.test_transient_failures_recover) ...   XLB: 7260 closes 1999-01-01 .. 2026-10-29
+  XLE: 7260 closes 1999-01-01 .. 2026-10-29
+  XLF: attempt 1: ConnectionError: simulated rate limit -> retry in 2s
+  XLF: attempt 2: XLF: no prices (empty or all-NaN column) -> retry in 4s
+  XLF: 7260 closes 1999-01-01 .. 2026-10-29
+  XLI: 7260 closes 1999-01-01 .. 2026-10-29
+  XLK: 7260 closes 1999-01-01 .. 2026-10-29
+  XLP: 7260 closes 1999-01-01 .. 2026-10-29
+  XLU: 7260 closes 1999-01-01 .. 2026-10-29
+  XLV: 7260 closes 1999-01-01 .. 2026-10-29
+  XLY: 7260 closes 1999-01-01 .. 2026-10-29
+ok
+test_empty_and_none (__main__.TestExtract.test_empty_and_none) ... ok
+test_flat_columns (__main__.TestExtract.test_flat_columns) ... ok
+test_multiindex_price_ticker (__main__.TestExtract.test_multiindex_price_ticker) ... ok
+test_multiindex_ticker_price (__main__.TestExtract.test_multiindex_ticker_price) ... ok
+test_tz_aware_index_is_normalised (__main__.TestExtract.test_tz_aware_index_is_normalised) ... ok
+test_wrong_ticker_is_empty (__main__.TestExtract.test_wrong_ticker_is_empty) ... ok
+test_complete_panel (__main__.TestWeekly.test_complete_panel) ... ok
+test_empty_ticker_raises (__main__.TestWeekly.test_empty_ticker_raises) ... ok
+test_market_closed_week_dropped (__main__.TestWeekly.test_market_closed_week_dropped) ...   note: 1 week(s) without any trading dropped: ['2005-03-11']
+ok
+test_missing_column_raises (__main__.TestWeekly.test_missing_column_raises) ... ok
+test_no_overlap_raises (__main__.TestWeekly.test_no_overlap_raises) ... ok
+test_panel_report_counts_missing (__main__.TestWeekly.test_panel_report_counts_missing) ... ok
+test_single_missing_day_uses_last_observed_close (__main__.TestWeekly.test_single_missing_day_uses_last_observed_close) ... ok
+test_too_short_raises (__main__.TestWeekly.test_too_short_raises) ... ok
+test_whole_week_gap_raises (__main__.TestWeekly.test_whole_week_gap_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.846s
+
+OK
+EXIT=0
+weekly returns: (1450, 9)  1999-01-08 .. 2026-10-16
+[1/3] AR-GARCH-t forecasts
+  forecast 1/1190  2003-12-26  fails=1
+  forecast 101/1190  2005-11-25  fails=12
+  forecast 201/1190  2007-10-26  fails=58
+  forecast 301/1190  2009-09-25  fails=73
+  forecast 401/1190  2011-08-26  fails=77
+  forecast 501/1190  2013-07-26  fails=102
+  forecast 601/1190  2015-06-26  fails=114
+  forecast 701/1190  2017-05-26  fails=120
+  forecast 801/1190  2019-04-26  fails=131
+  forecast 901/1190  2021-03-26  fails=150
+  forecast 1001/1190  2023-02-24  fails=155
+  forecast 1101/1190  2025-01-24  fails=170
+[2/3] portfolio decisions
+  decision 1/1190  2003-12-26  eps0=0.997 kE=2.78 kC=5.94  1s elapsed, ~18.6 min left
+  decision 51/1190  2004-12-10  eps0=1.009 kE=2.80 kC=5.73  23s elapsed, ~8.5 min left
+  decision 101/1190  2005-11-25  eps0=1.013 kE=2.79 kC=5.87  45s elapsed, ~8.2 min left
+  decision 151/1190  2006-11-10  eps0=1.014 kE=2.78 kC=5.94  67s elapsed, ~7.7 min left
+  decision 201/1190  2007-10-26  eps0=1.037 kE=2.77 kC=5.97  89s elapsed, ~7.3 min left
+  decision 251/1190  2008-10-10  eps0=1.005 kE=2.82 kC=5.59  111s elapsed, ~6.9 min left
+  decision 301/1190  2009-09-25  eps0=1.019 kE=2.82 kC=5.54  134s elapsed, ~6.6 min left
+  decision 351/1190  2010-09-10  eps0=1.010 kE=2.85 kC=5.21  155s elapsed, ~6.2 min left
+  decision 401/1190  2011-08-26  eps0=1.029 kE=2.79 kC=5.86  178s elapsed, ~5.8 min left
+  decision 451/1190  2012-08-10  eps0=1.023 kE=2.79 kC=5.81  199s elapsed, ~5.4 min left
+  decision 501/1190  2013-07-26  eps0=1.022 kE=2.84 kC=5.33  221s elapsed, ~5.1 min left
+  decision 551/1190  2014-07-11  eps0=1.031 kE=2.80 kC=5.74  243s elapsed, ~4.7 min left
+  decision 601/1190  2015-06-26  eps0=0.995 kE=2.80 kC=5.71  266s elapsed, ~4.3 min left
+  decision 651/1190  2016-06-10  eps0=1.025 kE=2.79 kC=5.86  288s elapsed, ~4.0 min left
+  decision 701/1190  2017-05-26  eps0=0.996 kE=2.78 kC=5.95  310s elapsed, ~3.6 min left
+  decision 751/1190  2018-05-11  eps0=0.972 kE=2.80 kC=5.75  332s elapsed, ~3.2 min left
+  decision 801/1190  2019-04-26  eps0=1.004 kE=2.83 kC=5.50  355s elapsed, ~2.9 min left
+  decision 851/1190  2020-04-10  eps0=1.033 kE=2.79 kC=5.80  376s elapsed, ~2.5 min left
+  decision 901/1190  2021-03-26  eps0=1.025 kE=2.79 kC=5.86  399s elapsed, ~2.1 min left
+  decision 951/1190  2022-03-11  eps0=0.987 kE=2.82 kC=5.56  420s elapsed, ~1.8 min left
+  decision 1001/1190  2023-02-24  eps0=1.015 kE=2.82 kC=5.56  442s elapsed, ~1.4 min left
+  decision 1051/1190  2024-02-09  eps0=1.000 kE=2.78 kC=5.93  463s elapsed, ~1.0 min left
+  decision 1101/1190  2025-01-24  eps0=1.013 kE=2.78 kC=5.92  485s elapsed, ~0.7 min left
+  decision 1151/1190  2026-01-09  eps0=1.012 kE=2.79 kC=5.82  506s elapsed, ~0.3 min left
+   bad solves: {'Nominal': 0, 'Wass x0.2': 0, 'Wass x0.5': 0, 'Wass x1': 0, 'Wass x2': 0, 'Poss-A': 0, 'Poss-B': 0}
+[3/3] evaluation
+           Ann. return %  Ann. vol %  ...  p vs 1/N (Holm)  p vs Nominal (Holm)
+Nominal           10.349       5.875  ...            0.173                  NaN
+Wass x0.2          9.206       5.356  ...            0.196                  1.0
+Wass x1            8.804       5.320  ...            0.241                  1.0
+Poss-A             8.802       5.212  ...            0.241                  1.0
+Poss-B            10.169       5.851  ...            0.241                  1.0
+1/N                8.625       6.120  ...              NaN                  NaN
+
+[6 rows x 10 columns]
+front spread: {'Nominal': 1.747, 'Wass x0.2': 1.06, 'Wass x0.5': 0.466, 'Wass x1': 0.217, 'Wass x2': 0.104, 'Poss-A': 0.036, 'Poss-B': 0.342}
+saved to /home/tatar025/Documents/2026/robust_portfolio_optimization_under_uncertainty/exp1/results/synthetic
+EXIT=0

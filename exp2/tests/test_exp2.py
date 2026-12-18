@@ -299,3 +299,16 @@ def test_exp1_checks_pass(script):
     p = subprocess.run([sys.executable, script], cwd=EXP1_SRC, capture_output=True, text=True,
                        timeout=1800)
     assert p.returncode == 0, p.stdout[-3000:] + p.stderr[-3000:]
+
+
+# ---------------------------------------------------------------- RUN_FRONT does not change lambda = 0.5
+def test_run_front_leaves_report_lambda_unchanged(mini):
+    """Cold solves: the lambda = 0.5 portfolios (and so H1-H3) are the same with or without the front."""
+    R, base, fc = mini
+    cfg = TCFG.replace(include_lw=True, include_appendix=True)
+    W0, i0 = run_backtest2(R, fc[:6], cfg, verbose=False)
+    W1, i1 = run_backtest2(R, fc[:6], cfg.replace(run_front=True), verbose=False)
+    j = list(np.round(i1["lambdas"], 10)).index(0.5)
+    for n in W0:
+        got = W1[n][:, j] if i1["full_lambda"][n] else W1[n][:, 0]
+        np.testing.assert_array_equal(got, W0[n][:, 0])

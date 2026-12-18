@@ -4,26 +4,28 @@ cachedir: .pytest_cache
 rootdir: /home/tatar025/Documents/2026/robust_portfolio_optimization_under_uncertainty
 configfile: pyproject.toml
 plugins: platformdirs-4.14.5, anyio-4.16.0
-collecting ... collected 19 items
+collecting ... collected 21 items
 
-exp2/tests/test_exp2.py::test_wasserstein_eps0_equals_nominal PASSED     [  5%]
-exp2/tests/test_exp2.py::test_backtest_wass_scale0_is_nominal PASSED     [ 10%]
-exp2/tests/test_exp2.py::test_possb_cap1_equals_exp1_possb PASSED        [ 15%]
-exp2/tests/test_exp2.py::test_nominal_cap1_equals_nominal PASSED         [ 21%]
-exp2/tests/test_exp2.py::test_caps_respected_and_simplex PASSED          [ 26%]
-exp2/tests/test_exp2.py::test_turnover_tau0_equals_nominal PASSED        [ 31%]
-exp2/tests/test_exp2.py::test_turnover_penalty_value_and_effect PASSED   [ 36%]
-exp2/tests/test_exp2.py::test_l2_g0_equals_nominal PASSED                [ 42%]
-exp2/tests/test_exp2.py::test_tuning_rule_past_only_unit PASSED          [ 47%]
-exp2/tests/test_exp2.py::test_tuning_rule_past_only_end_to_end PASSED    [ 52%]
-exp2/tests/test_exp2.py::test_ledoit_wolf_residuals SKIPPED (sklearn...) [ 57%]
-exp2/tests/test_exp2.py::test_forecasts_ckpt_equal_exp1_run_forecasts PASSED [ 63%]
-exp2/tests/test_exp2.py::test_checkpoint_resume_identical PASSED         [ 68%]
-exp2/tests/test_exp2.py::test_french_parser_and_weekly_compounding PASSED [ 73%]
-exp2/tests/test_exp2.py::test_one_sided_p PASSED                         [ 78%]
-exp2/tests/test_exp2.py::test_exp1_config_untouched_and_base_cfg PASSED  [ 84%]
-exp2/tests/test_exp2.py::test_exp1_checks_pass[tests.py] PASSED          [ 89%]
-exp2/tests/test_exp2.py::test_exp1_checks_pass[verification/run_all.py] PASSED [ 94%]
-exp2/tests/test_exp2.py::test_exp1_checks_pass[test_data.py] PASSED      [100%]
+exp2/tests/test_exp2.py::test_wasserstein_eps0_equals_nominal PASSED     [  4%]
+exp2/tests/test_exp2.py::test_backtest_wass_scale0_is_nominal PASSED     [  9%]
+exp2/tests/test_exp2.py::test_possb_cap1_equals_exp1_possb PASSED        [ 14%]
+exp2/tests/test_exp2.py::test_nominal_cap1_equals_nominal PASSED         [ 19%]
+exp2/tests/test_exp2.py::test_caps_respected_and_simplex PASSED          [ 23%]
+exp2/tests/test_exp2.py::test_turnover_tau0_equals_nominal PASSED        [ 28%]
+exp2/tests/test_exp2.py::test_turnover_penalty_value_and_effect PASSED   [ 33%]
+exp2/tests/test_exp2.py::test_l2_g0_equals_nominal PASSED                [ 38%]
+exp2/tests/test_exp2.py::test_tuning_rule_past_only_unit PASSED          [ 42%]
+exp2/tests/test_exp2.py::test_tuning_rule_past_only_end_to_end PASSED    [ 47%]
+exp2/tests/test_exp2.py::test_ledoit_wolf_residuals PASSED               [ 52%]
+exp2/tests/test_exp2.py::test_ledoit_wolf_vs_sklearn SKIPPED (could ...) [ 57%]
+exp2/tests/test_exp2.py::test_forecasts_ckpt_equal_exp1_run_forecasts PASSED [ 61%]
+exp2/tests/test_exp2.py::test_checkpoint_resume_identical PASSED         [ 66%]
+exp2/tests/test_exp2.py::test_french_parser_and_weekly_compounding PASSED [ 71%]
+exp2/tests/test_exp2.py::test_one_sided_p PASSED                         [ 76%]
+exp2/tests/test_exp2.py::test_exp1_config_untouched_and_base_cfg PASSED  [ 80%]
+exp2/tests/test_exp2.py::test_exp1_checks_pass[tests.py] PASSED          [ 85%]
+exp2/tests/test_exp2.py::test_exp1_checks_pass[verification/run_all.py] PASSED [ 90%]
+exp2/tests/test_exp2.py::test_exp1_checks_pass[test_data.py] PASSED      [ 95%]
+exp2/tests/test_exp2.py::test_run_front_leaves_report_lambda_unchanged PASSED [100%]
 
-======================== 18 passed, 1 skipped in 28.31s ========================
+======================== 20 passed, 1 skipped in 31.34s ========================

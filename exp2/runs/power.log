@@ -1,0 +1,12 @@
+{'T': 3800, 'dSharpe ann.': 0.1, 'rho': 0.9, 'returns': 't5', 'reps': 500, 'power one-sided alpha/3 (Holm worst)': 0.398, 'power one-sided alpha (Holm best)': 0.594} 1s
+{'T': 3800, 'dSharpe ann.': 0.0, 'rho': 0.9, 'returns': 'normal', 'reps': 500, 'power one-sided alpha/3 (Holm worst)': 0.012, 'power one-sided alpha (Holm best)': 0.052} 1s
+   T  dSharpe ann.  rho returns  reps  power one-sided alpha/3 (Holm worst)  power one-sided alpha (Holm best)
+3800          0.15 0.80  normal   500                                 0.478                              0.662
+3800          0.15 0.90  normal   500                                 0.758                              0.886
+3800          0.15 0.95  normal   500                                 0.974                              0.990
+3800          0.10 0.80  normal   500                                 0.218                              0.386
+3800          0.10 0.90  normal   500                                 0.384                              0.578
+3800          0.10 0.95  normal   500                                 0.716                              0.872
+3800          0.15 0.90      t5   500                                 0.740                              0.856
+3800          0.10 0.90      t5   500                                 0.398                              0.594
+3800          0.00 0.90  normal   500                                 0.012                              0.052

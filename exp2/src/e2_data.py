@@ -127,8 +127,6 @@ def french_check(daily: pd.DataFrame, R: pd.DataFrame) -> dict:
             "weekly_shape": list(R.shape), "weekly_first": str(R.index[0].date()),
             "weekly_last": str(R.index[-1].date()), "weekly_nan": int(R.isna().sum().sum()),
             "trading_days_per_week": {int(k): int(v) for k, v in days.value_counts().sort_index().items()},
-            "weekly_logret_mean_pct": (100 * R.mean()).round(3).to_dict(),
-            "weekly_logret_std_pct": (100 * R.std()).round(3).to_dict(),
             "weekly_min_pct": round(100 * float(R.min().min()), 2),
             "weekly_max_pct": round(100 * float(R.max().max()), 2)}
 

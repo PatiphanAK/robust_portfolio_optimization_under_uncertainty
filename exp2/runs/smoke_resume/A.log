@@ -1,0 +1,38 @@
+[exp2] source=synthetic config=113ac25fdf data=996b707db7 weekly returns (560, 12) 1999-01-08 .. 2009-09-25 -> /home/tatar025/Documents/2026/robust_portfolio_optimization_under_uncertainty/exp2/runs/smoke_resume/A
+[1/3] AR(1)-GARCH(1,1)-t forecasts
+  forecast 1/300  2003-12-26  fails=2
+  forecast 101/300  2005-11-25  fails=43
+  forecast 201/300  2007-10-26  fails=43
+[2/3] portfolio decisions
+  decision 1/300  2003-12-26  eps0=1.272  1s this session, ~3.1 min left
+  decision 51/300  2004-12-10  eps0=1.303  12s this session, ~0.9 min left
+  decision 101/300  2005-11-25  eps0=1.275  23s this session, ~0.7 min left
+  decision 151/300  2006-11-10  eps0=1.302  33s this session, ~0.6 min left
+  decision 201/300  2007-10-26  eps0=1.291  46s this session, ~0.4 min left
+  decision 251/300  2008-10-10  eps0=1.261  57s this session, ~0.2 min left
+  decision 300/300  2009-09-18  eps0=1.262  70s this session, ~0.0 min left
+[3/3] evaluation
+saved to /home/tatar025/Documents/2026/robust_portfolio_optimization_under_uncertainty/exp2/runs/smoke_resume/A  (81s)
+             A         B  ...  p Holm  reject at family alpha
+H                         ...                                
+H1   Wass x0.2   Nominal  ...  0.1410                   False
+H2   Wass x0.2  L2-tuned  ...  0.3707                   False
+H3  Poss-B-cap   Nominal  ...  0.3707                   False
+
+[3 rows x 10 columns]
+             Ann. return %  Ann. vol %  ...  % weeks max w > 0.9    ID
+Nominal              8.879       5.685  ...                  0.0    M0
+Wass x0.2            8.316       5.112  ...                  0.0    M1
+Wass x1              8.369       5.149  ...                  0.0    M2
+Poss-B-cap           8.950       5.621  ...                  0.0    M3
+Nominal-cap          8.879       5.685  ...                  0.0    M4
+L2-tuned             8.384       5.415  ...                  0.0    M5
+Turn-tuned           6.445       5.512  ...                  0.0    M6
+Nominal-LW           9.270       5.733  ...                  0.0    M7
+Wass x0.5            8.223       5.118  ...                  0.0  app.
+Wass x2              8.438       5.163  ...                  0.0  app.
+Poss-B               8.950       5.621  ...                  0.0  app.
+Poss-A               7.302       4.914  ...                  0.0  app.
+1/N                  6.970       5.128  ...                  0.0     B
+
+[13 rows x 14 columns]

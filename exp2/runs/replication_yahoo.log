@@ -1,0 +1,247 @@
+Input Notebook:  exp2.ipynb
+Output Notebook: runs/replication_yahoo/exp2_yahoo_replication.ipynb
+[IPKernelApp] WARNING | Kernel is running over TCP without encryption. All communication (including code and outputs) is sent in plain text and is susceptible to eavesdropping. Use IPC transport or launch with kernel manager-provisioned CurveZMQ keys to enable transport encryption.
+Executing notebook with kernel: python3
+Executing Cell 1---------------------------------------
+Ending Cell 1------------------------------------------
+Executing Cell 2---------------------------------------
+Ending Cell 2------------------------------------------
+Executing Cell 3---------------------------------------
+Ending Cell 3------------------------------------------
+Executing Cell 4---------------------------------------
+config fingerprint: f12e70c249 | git: ('f7ed96d', True)
+REPLICATION ONLY: Exp 1 sample, not confirmatory
+
+Ending Cell 4------------------------------------------
+Executing Cell 5---------------------------------------
+Ending Cell 5------------------------------------------
+Executing Cell 6---------------------------------------
+[exp2] source=yahoo config=f12e70c249 data=0b74762160 weekly returns (1451, 9) 1999-01-15 .. 2026-10-30 -> runs/replication_yahoo
+
+[1/3] AR(1)-GARCH(1,1)-t forecasts
+
+  forecast 1/1191  2004-01-02  fails=0
+
+  forecast 101/1191  2005-12-02  fails=4
+
+  forecast 201/1191  2007-11-02  fails=4
+
+  forecast 301/1191  2009-10-02  fails=69
+
+  forecast 401/1191  2011-09-02  fails=100
+
+  forecast 501/1191  2013-08-02  fails=115
+
+  forecast 601/1191  2015-07-03  fails=115
+
+  forecast 701/1191  2017-06-02  fails=127
+
+  forecast 801/1191  2019-05-03  fails=127
+
+  forecast 901/1191  2021-04-02  fails=128
+
+  forecast 1001/1191  2023-03-03  fails=134
+
+  forecast 1101/1191  2025-01-31  fails=136
+
+[2/3] portfolio decisions
+
+  decision 1/1191  2004-01-02  eps0=0.830  1s this session, ~23.3 min left
+
+  decision 51/1191  2004-12-17  eps0=0.845  35s this session, ~12.9 min left
+
+  decision 101/1191  2005-12-02  eps0=0.794  69s this session, ~12.3 min left
+
+  decision 151/1191  2006-11-17  eps0=0.803  102s this session, ~11.7 min left
+
+  decision 201/1191  2007-11-02  eps0=0.789  135s this session, ~11.1 min left
+
+  decision 251/1191  2008-10-17  eps0=0.763  168s this session, ~10.5 min left
+
+/home/tatar025/Documents/2026/robust_portfolio_optimization_under_uncertainty/exp2/src/e2_backtest.py:42: UserWarning: Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information.
+  prob.solve = lambda *a, **kw: orig(prob, *a, **{**kw, "warm_start": False})
+
+  decision 301/1191  2009-10-02  eps0=0.791  202s this session, ~10.0 min left
+
+  decision 351/1191  2010-09-17  eps0=0.746  237s this session, ~9.5 min left
+
+  decision 401/1191  2011-09-02  eps0=0.744  272s this session, ~8.9 min left
+
+  decision 451/1191  2012-08-17  eps0=0.710  306s this session, ~8.4 min left
+
+  decision 501/1191  2013-08-02  eps0=0.673  340s this session, ~7.8 min left
+
+  decision 551/1191  2014-07-18  eps0=0.702  372s this session, ~7.2 min left
+
+  decision 601/1191  2015-07-03  eps0=0.693  404s this session, ~6.6 min left
+
+  decision 651/1191  2016-06-17  eps0=0.707  435s this session, ~6.0 min left
+
+  decision 701/1191  2017-06-02  eps0=0.752  467s this session, ~5.4 min left
+
+  decision 751/1191  2018-05-18  eps0=0.779  499s this session, ~4.9 min left
+
+  decision 801/1191  2019-05-03  eps0=0.762  532s this session, ~4.3 min left
+
+  decision 851/1191  2020-04-17  eps0=0.777  565s this session, ~3.8 min left
+
+  decision 901/1191  2021-04-02  eps0=0.799  598s this session, ~3.2 min left
+
+  decision 951/1191  2022-03-18  eps0=0.776  632s this session, ~2.7 min left
+
+  decision 1001/1191  2023-03-03  eps0=0.789  666s this session, ~2.1 min left
+
+  decision 1051/1191  2024-02-16  eps0=0.768  699s this session, ~1.6 min left
+
+  decision 1101/1191  2025-01-31  eps0=0.783  733s this session, ~1.0 min left
+
+  decision 1151/1191  2026-01-16  eps0=0.803  765s this session, ~0.4 min left
+
+  decision 1191/1191  2026-10-23  eps0=0.823  791s this session, ~0.0 min left
+
+[3/3] evaluation
+
+saved to runs/replication_yahoo  (826s)
+
+OOS 1191 weeks, 2004-01-09 .. 2026-10-30, assets 9, failed solves 0, GARCH fit failures 136
+
+Ending Cell 6------------------------------------------
+Executing Cell 7---------------------------------------
+Ending Cell 7------------------------------------------
+Executing Cell 8---------------------------------------
+             A           B alternative  Sharpe_net A  Sharpe_net B  dSharpe ann.       z       p  p Holm  reject at family alpha
+H                                                                                                                               
+H1   Wass x0.2     Nominal     greater         0.686        0.5621        0.1239  1.8787  0.0301  0.0904                   False
+H2   Wass x0.2  Turn-tuned   two-sided         0.686        0.6520        0.0339  0.5166  0.6054  0.6054                   False
+H3  Poss-B-cap     Nominal     greater         0.632        0.5621        0.0699  0.8023  0.2112  0.4224                   False
+Ending Cell 8------------------------------------------
+Executing Cell 9---------------------------------------
+Ending Cell 9------------------------------------------
+Executing Cell 10--------------------------------------
+             Ann. return %  Ann. vol %  Sharpe   MDD %  CVaR %  Turnover  Sharpe net 10bp  Sharpe net 25bp  Sharpe net 50bp  Ann. net return %  Mean max weight    HHI  % weeks max w > 0.9     Group  \
+Nominal              9.770      13.984   0.738  39.088   4.642     0.471            0.562            0.299           -0.137              7.113            0.596  0.496                9.320      main   
+Wass x0.2           10.218      14.096   0.762  41.154   4.658     0.207            0.686            0.572            0.381              9.041            0.312  0.202                0.000      main   
+Wass x1             10.463      14.738   0.750  43.625   4.888     0.119            0.708            0.645            0.540              9.780            0.238  0.150                0.000      main   
+Poss-B-cap          10.804      15.416   0.744  38.612   4.969     0.333            0.632            0.464            0.183              8.909            0.398  0.336                0.000      main   
+Nominal-cap         10.059      14.146   0.750  43.636   4.634     0.398            0.604            0.384            0.018              7.807            0.391  0.317                0.000      main   
+L2-tuned             9.811      14.724   0.711  45.960   4.905     0.228            0.630            0.509            0.307              8.516            0.331  0.261                1.679      main   
+Turn-tuned           8.920      14.068   0.679  39.565   4.618     0.072            0.652            0.611            0.544              8.511            0.480  0.371                3.107      main   
+Nominal-LW           9.835      13.912   0.745  38.778   4.580     0.464            0.571            0.310           -0.121              7.215            0.578  0.476                7.473      main   
+Wass x0.5           10.423      14.504   0.758  42.845   4.806     0.142            0.707            0.631            0.503              9.612            0.258  0.162                0.000  appendix   
+Wass x2             10.458      14.871   0.745  44.291   4.936     0.109            0.707            0.650            0.555              9.836            0.228  0.144                0.000  appendix   
+Poss-B              11.411      15.383   0.781  35.442   4.955     0.414            0.640            0.430            0.081              9.041            0.645  0.556               16.205  appendix   
+Poss-A               9.941      13.718   0.761  38.423   4.546     0.349            0.629            0.430            0.099              7.965            0.563  0.445                5.542  appendix   
+1/N                 10.762      16.802   0.694  52.491   5.619     0.012            0.690            0.685            0.675             10.693            0.111  0.111                0.000      main   
+
+               ID  
+Nominal        M0  
+Wass x0.2      M1  
+Wass x1        M2  
+Poss-B-cap     M3  
+Nominal-cap    M4  
+L2-tuned       M5  
+Turn-tuned     M6  
+Nominal-LW     M7  
+Wass x0.5    app.  
+Wass x2      app.  
+Poss-B       app.  
+Poss-A       app.  
+1/N             B  
+Ending Cell 10-----------------------------------------
+Executing Cell 11--------------------------------------
+            dSharpe net 95% CI  dTurnover 95% CI    dCVaR % 95% CI
+Wass x0.2     [-0.006, +0.256]  [-0.302, -0.227]  [-0.212, +0.204]
+Wass x1       [-0.019, +0.306]  [-0.391, -0.311]  [-0.050, +0.498]
+Poss-B-cap    [-0.094, +0.226]  [-0.187, -0.094]  [-0.097, +0.759]
+Nominal-cap   [-0.049, +0.134]  [-0.097, -0.052]  [-0.232, +0.236]
+L2-tuned      [-0.084, +0.228]  [-0.291, -0.198]  [-0.063, +0.587]
+Turn-tuned    [-0.073, +0.247]  [-0.444, -0.356]  [-0.306, +0.238]
+Nominal-LW    [-0.017, +0.043]  [-0.015, +0.000]  [-0.221, +0.018]
+Wass x0.5     [-0.008, +0.299]  [-0.368, -0.290]  [-0.108, +0.392]
+Wass x2       [-0.023, +0.308]  [-0.402, -0.321]  [-0.014, +0.559]
+Poss-B        [-0.128, +0.256]  [-0.109, +0.004]  [-0.110, +0.759]
+Poss-A        [-0.022, +0.158]  [-0.156, -0.089]  [-0.225, +0.044]
+1/N           [-0.083, +0.341]  [-0.500, -0.413]  [+0.510, +1.480]
+Ending Cell 11-----------------------------------------
+Executing Cell 12--------------------------------------
+               OOS HV dHV vs Nominal (95% CI)
+Nominal      0.445415                     NaN
+Nominal-LW   0.444015        [-0.058, +0.064]
+Nominal-cap  0.519937        [-0.328, +0.366]
+Poss-B-cap   0.448464        [-0.568, +0.565]
+Wass x0.2    0.406235        [-0.454, +0.208]
+Wass x1      0.296040        [-0.655, +0.224]
+Ending Cell 12-----------------------------------------
+Executing Cell 13--------------------------------------
+Regime        GFC  EuroDebt  COVID  Bear2022  Full
+Model                                             
+Nominal     -1.01      0.85  -0.41     -0.72  0.56
+Wass x0.2   -0.95      0.66  -0.08     -0.67  0.69
+Wass x1     -0.95      0.40  -0.05     -0.56  0.71
+Poss-B-cap  -0.64     -0.26   0.29     -1.21  0.63
+Nominal-cap -1.08      0.77  -0.20     -0.58  0.60
+L2-tuned    -1.13      0.86  -0.19     -0.49  0.63
+Turn-tuned  -1.05      1.03  -0.25     -0.45  0.65
+Nominal-LW  -0.99      0.89  -0.42     -0.59  0.57
+Wass x0.5   -0.96      0.46  -0.04     -0.61  0.71
+Wass x2     -0.95      0.37  -0.07     -0.54  0.71
+Poss-B      -0.51     -0.37   0.29     -1.30  0.64
+Poss-A      -0.89      1.08  -0.35     -0.74  0.63
+1/N         -0.93      0.16  -0.29     -0.20  0.69
+Ending Cell 13-----------------------------------------
+Executing Cell 14--------------------------------------
+Regime         GFC  EuroDebt  COVID  Bear2022  Full
+Model                                              
+Nominal       8.47      4.59  13.79      6.55  4.64
+Wass x0.2     8.89      4.70  13.88      5.49  4.66
+Wass x1       9.12      5.66  14.29      5.58  4.89
+Poss-B-cap    9.22      8.64  14.26      5.64  4.97
+Nominal-cap   9.25      4.36  14.52      5.80  4.63
+L2-tuned     10.05      4.59  14.42      5.69  4.91
+Turn-tuned    8.26      4.04  13.22      5.87  4.62
+Nominal-LW    8.53      4.35  13.77      5.80  4.58
+Wass x0.5     9.04      5.39  14.11      5.55  4.81
+Wass x2       9.18      5.80  14.37      5.59  4.94
+Poss-B        8.93      7.06  12.72      6.53  4.96
+Poss-A        8.81      3.71  13.35      6.74  4.55
+1/N          10.71      7.24  15.25      5.93  5.62
+Ending Cell 14-----------------------------------------
+Executing Cell 15--------------------------------------
+<Figure size 800x400 with 1 Axes>
+Ending Cell 15-----------------------------------------
+Executing Cell 16--------------------------------------
+<Figure size 640x460 with 1 Axes>
+Ending Cell 16-----------------------------------------
+Executing Cell 17--------------------------------------
+Ending Cell 17-----------------------------------------
+Executing Cell 18--------------------------------------
+L2 g chosen (share of weeks): {0.1: 0.52, 0.0003162278: 0.131, 0.001: 0.131, 0.0316227766: 0.087, 0.0031622777: 0.044, 0.0001: 0.044, 0.01: 0.044}
+Turn tau chosen (share of weeks): {0.01: 0.218, 0.1: 0.218, 0.0316227766: 0.214, 0.0031622777: 0.175, 0.001: 0.131, 0.0003162278: 0.044}
+H2 comparator (better of M5/M6 by OOS net Sharpe): Turn-tuned
+corr(net M0, net M1): 0.958
+
+Ending Cell 18-----------------------------------------
+Executing Cell 19--------------------------------------
+<Figure size 1000x300 with 2 Axes>
+Ending Cell 19-----------------------------------------
+Executing Cell 20--------------------------------------
+<Figure size 800x300 with 1 Axes>
+Ending Cell 20-----------------------------------------
+Executing Cell 21--------------------------------------
+outputs in runs/replication_yahoo
+
+['cache',
+ 'decision_log.csv',
+ 'exp2_yahoo_replication.ipynb',
+ 'fig_oos_front.png',
+ 'fig_wealth_net.png',
+ 'run_meta.json',
+ 'table_ci_vs_nominal.csv',
+ 'table_front_hv.csv',
+ 'table_hypotheses.csv',
+ 'table_hypotheses.tex',
+ 'table_perf.csv',
+ 'table_perf.tex',
+ 'table_regimes.csv',
+ 'tuning_choices.csv']
+Ending Cell 21-----------------------------------------

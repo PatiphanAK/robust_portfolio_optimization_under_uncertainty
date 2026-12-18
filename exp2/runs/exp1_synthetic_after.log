@@ -1,0 +1,52 @@
+weekly returns: (1450, 9)  1999-01-08 .. 2026-10-16
+[1/3] AR-GARCH-t forecasts
+  forecast 1/1190  2003-12-26  fails=1
+  forecast 101/1190  2005-11-25  fails=12
+  forecast 201/1190  2007-10-26  fails=58
+  forecast 301/1190  2009-09-25  fails=73
+  forecast 401/1190  2011-08-26  fails=77
+  forecast 501/1190  2013-07-26  fails=102
+  forecast 601/1190  2015-06-26  fails=114
+  forecast 701/1190  2017-05-26  fails=120
+  forecast 801/1190  2019-04-26  fails=131
+  forecast 901/1190  2021-03-26  fails=150
+  forecast 1001/1190  2023-02-24  fails=155
+  forecast 1101/1190  2025-01-24  fails=170
+[2/3] portfolio decisions
+  decision 1/1190  2003-12-26  eps0=0.997 kE=2.78 kC=5.94  1s elapsed, ~17.9 min left
+  decision 51/1190  2004-12-10  eps0=1.009 kE=2.80 kC=5.73  23s elapsed, ~8.5 min left
+  decision 101/1190  2005-11-25  eps0=1.013 kE=2.79 kC=5.87  45s elapsed, ~8.1 min left
+  decision 151/1190  2006-11-10  eps0=1.014 kE=2.78 kC=5.94  67s elapsed, ~7.6 min left
+  decision 201/1190  2007-10-26  eps0=1.037 kE=2.77 kC=5.97  89s elapsed, ~7.3 min left
+  decision 251/1190  2008-10-10  eps0=1.005 kE=2.82 kC=5.59  110s elapsed, ~6.9 min left
+  decision 301/1190  2009-09-25  eps0=1.019 kE=2.82 kC=5.54  133s elapsed, ~6.5 min left
+  decision 351/1190  2010-09-10  eps0=1.010 kE=2.85 kC=5.21  153s elapsed, ~6.1 min left
+  decision 401/1190  2011-08-26  eps0=1.029 kE=2.79 kC=5.86  176s elapsed, ~5.8 min left
+  decision 451/1190  2012-08-10  eps0=1.023 kE=2.79 kC=5.81  198s elapsed, ~5.4 min left
+  decision 501/1190  2013-07-26  eps0=1.022 kE=2.84 kC=5.33  220s elapsed, ~5.1 min left
+  decision 551/1190  2014-07-11  eps0=1.031 kE=2.80 kC=5.74  242s elapsed, ~4.7 min left
+  decision 601/1190  2015-06-26  eps0=0.995 kE=2.80 kC=5.71  265s elapsed, ~4.3 min left
+  decision 651/1190  2016-06-10  eps0=1.025 kE=2.79 kC=5.86  287s elapsed, ~4.0 min left
+  decision 701/1190  2017-05-26  eps0=0.996 kE=2.78 kC=5.95  309s elapsed, ~3.6 min left
+  decision 751/1190  2018-05-11  eps0=0.972 kE=2.80 kC=5.75  331s elapsed, ~3.2 min left
+  decision 801/1190  2019-04-26  eps0=1.004 kE=2.83 kC=5.50  353s elapsed, ~2.9 min left
+  decision 851/1190  2020-04-10  eps0=1.033 kE=2.79 kC=5.80  374s elapsed, ~2.5 min left
+  decision 901/1190  2021-03-26  eps0=1.025 kE=2.79 kC=5.86  396s elapsed, ~2.1 min left
+  decision 951/1190  2022-03-11  eps0=0.987 kE=2.82 kC=5.56  418s elapsed, ~1.8 min left
+  decision 1001/1190  2023-02-24  eps0=1.015 kE=2.82 kC=5.56  440s elapsed, ~1.4 min left
+  decision 1051/1190  2024-02-09  eps0=1.000 kE=2.78 kC=5.93  461s elapsed, ~1.0 min left
+  decision 1101/1190  2025-01-24  eps0=1.013 kE=2.78 kC=5.92  483s elapsed, ~0.7 min left
+  decision 1151/1190  2026-01-09  eps0=1.012 kE=2.79 kC=5.82  504s elapsed, ~0.3 min left
+   bad solves: {'Nominal': 0, 'Wass x0.2': 0, 'Wass x0.5': 0, 'Wass x1': 0, 'Wass x2': 0, 'Poss-A': 0, 'Poss-B': 0}
+[3/3] evaluation
+           Ann. return %  Ann. vol %  ...  p vs 1/N (Holm)  p vs Nominal (Holm)
+Nominal           10.349       5.875  ...            0.173                  NaN
+Wass x0.2          9.206       5.356  ...            0.196                  1.0
+Wass x1            8.804       5.320  ...            0.241                  1.0
+Poss-A             8.802       5.212  ...            0.241                  1.0
+Poss-B            10.169       5.851  ...            0.241                  1.0
+1/N                8.625       6.120  ...              NaN                  NaN
+
+[6 rows x 10 columns]
+front spread: {'Nominal': 1.747, 'Wass x0.2': 1.06, 'Wass x0.5': 0.466, 'Wass x1': 0.217, 'Wass x2': 0.104, 'Poss-A': 0.036, 'Poss-B': 0.342}
+saved to /home/tatar025/Documents/2026/robust_portfolio_optimization_under_uncertainty/exp1/results/synthetic
