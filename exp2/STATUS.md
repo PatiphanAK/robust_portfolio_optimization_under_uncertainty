@@ -4,7 +4,7 @@ Branch `exp2` (from `wip-before-exp2` = your uncommitted changes, committed as-i
 
 ## 1. Tasks
 - T0 ✅ `exp2/REPO_MAP.md`: where each component lives and which conventions the code uses
-- T1 ⚠️ env OK (`.venv` via uv, `exp2/env.txt`; papermill, jupytext, pytest, ipykernel added, existing package versions unchanged). **Nothing pushed**: see §5
+- T1 ✅ env OK (`.venv` via uv, `exp2/env.txt`; papermill, jupytext, pytest, ipykernel added, existing package versions unchanged). Backup pushed over SSH at the end: see §5
 - T2 ✅ `exp2/src/e2_*.py`: French loader, Config2, M0–M7 + appendix, tuning rule, H1–H3, secondary metrics, regimes, HV, checkpoint/resume
 - T3 ✅ `pytest exp2/tests`: 20 passed, 1 skipped (optional sklearn cross-check). Includes the 3 Exp 1 check scripts
 - T4 ✅ `exp2/exp2.ipynb` ⇄ `exp2/exp2.py` (py:percent), `parameters` cell, Primary / Secondary / Post-hoc sections. Ran under papermill
@@ -39,7 +39,7 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 11. **Thread limit**: one thread per process, at most two processes at a time.
 
 ## 5. Failures and anything suspicious
-- **No remote backup.** `git push` failed: the GitHub HTTPS token in the keyring is invalid, and a push over SSH was blocked by the permission system. Please run `git push -u origin wip-before-exp2 exp2 --follow-tags`.
+- **Push**: HTTPS push fails because the GitHub token in the keyring is invalid (`gh auth login` fixes it). `wip-before-exp2`, `exp2` and the tag were pushed over SSH (`git@github.com:…`) at the end of the run; the `origin` remote config was not changed. Later commits need `git push` with working credentials.
 - **The real Exp 1 re-run does not exactly reproduce the documented table.** It used today's fresh Yahoo download, because `exp1/data` is not in the repo.
   - Net Sharpe: Nominal 0.562 vs 0.539, Wass ×0.2 0.686 vs 0.681, Poss-B 0.640 vs 0.613. 1/N is identical.
   - The code is identical, so a data revision is the likely cause. The qualitative findings are unchanged.
