@@ -26,7 +26,7 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 ## 4. Decisions I made alone
 1. **New code only in `exp2/src`**: it imports the Exp 1 modules and subclasses the Exp 1 models, so Hard Rule 2 holds by construction.
 2. **Seed 20261112 and ε bootstrap B = 100**, as in Exp 1 (the notebook used 20261218 and 200). Reason: "ε₀ rule as Exp 1", and with these the replication reproduces Exp 1.
-3. **Tuning grid** for g and τ: logspace(1e-4, 1e-1, 7), taken from the draft notebook because the design gives no range.
+3. **Tuning grid** for g and τ: originally logspace(1e-4, 1e-1, 7) from the draft notebook. **Update 2026-12-18 (your decision): logspace(1e-3, 1, 7) for both.**
    - The middle value is used for the first 52 weeks, and ties go to the smaller penalty.
    - Each grid value runs as its own weekly path, and switching paths costs real turnover.
 4. **H1 and H3 one-sided, H2 two-sided**, following the design's ">" and "≠". The one-sided p is p₂/2 from the repo's two-sided test.
@@ -55,15 +55,16 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 - **Yahoo replication** (non-confirmatory, already-used sample, do not cite as evidence): H1 one-sided p = 0.030, Holm 0.090; nothing rejected. Untracked Exp 1 outputs from today are in `exp1/{data,cache,results}` and are not committed.
 
 ## 6. What you need to decide, then how to launch
-Decide the 4 open decisions (cap 0.40/0.30, H2 form, French 12 vs 30, keep M7). Also decide:
-- the tuning grid range;
+**Update 2026-12-18:** you set cap = 0.30 and widened the grid to 1e-3..1. The replication outputs in `exp2/runs/replication_yahoo/` used the old cap and grid.
+
+Still to decide: open decisions 2-4 (H2 form, French 12 vs 30, keep M7). Also decide:
 - the H2 comparator rule (ex-post best vs a fixed choice);
 - whether turnover becomes co-primary given the power results;
 - `RUN_FRONT` (recommended `True`, because HV is a pre-registered secondary; the primary results are identical either way).
 
 Then edit `exp2/src/e2_config.py` if anything changes, commit, and tag the freeze (e.g. `exp2-frozen`). From `exp2/` run:
 ```bash
-source runs/thread_env.sh && source ../.venv/bin/activate && nohup papermill exp2.ipynb runs/french12_confirmatory.ipynb -p SOURCE french12 -p RUN_FRONT True -p CAP 0.40 -p OUT_DIR runs/french12_confirmatory --log-output > runs/french12_confirmatory.log 2>&1 &
+source runs/thread_env.sh && source ../.venv/bin/activate && nohup papermill exp2.ipynb runs/french12_confirmatory.ipynb -p SOURCE french12 -p RUN_FRONT True -p CAP 0.30 -p OUT_DIR runs/french12_confirmatory --log-output > runs/french12_confirmatory.log 2>&1 &
 ```
 Expect ~47–60 min (~17–22 min with `RUN_FRONT False`). Re-running the same command resumes from the checkpoint.
 For the second family, run the same command with `-p SOURCE french30` and `OUT_DIR runs/french30_confirmatory` (expect ~2–3× longer).

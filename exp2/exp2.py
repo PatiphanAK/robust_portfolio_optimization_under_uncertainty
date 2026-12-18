@@ -50,7 +50,7 @@
 SOURCE = "french12"      # french12 | french30 | yahoo | synthetic
 QUICK_TEST = False       # True: only the first 150 decisions (smoke test)
 RUN_FRONT = False        # True: all 11 lambdas for the non-tuned models (OOS front + HV), ~3x slower
-CAP = 0.40               # max weight for Poss-B-cap / Nominal-cap (open decision: 0.40 vs 0.30)
+CAP = 0.30               # max weight for Poss-B-cap / Nominal-cap (decided 2026-12-18)
 OUT_DIR = None           # None -> exp2/runs/<source>[_quick][_front]_<config hash>/
 REFRESH_DATA = False     # re-download the data
 SYNTHETIC_WEEKS = 600    # only used when SOURCE is synthetic

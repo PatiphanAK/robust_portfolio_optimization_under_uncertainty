@@ -27,8 +27,8 @@ Regimes fixed in advance: 1937-38 recession, 1973-74 bear, 1987 crash, 2000-02 d
 | M0 | Nominal mean-CVaR | as Exp 1 |
 | M1 | Wass x0.2 | eps0 rule as Exp 1 (95% quantile exact W1 vs stationary bootstrap, block 4) |
 | M2 | Wass x1 | same rule |
-| M3 | Poss-B-cap | Exp 1 Poss-B + w_i <= 0.40 (still an LP) |
-| M4 | Nominal-cap | M0 + w_i <= 0.40 (isolates cap effect from possibility effect) |
+| M3 | Poss-B-cap | Exp 1 Poss-B + w_i <= 0.30 (still an LP) |
+| M4 | Nominal-cap | M0 + w_i <= 0.30 (isolates cap effect from possibility effect) |
 | M5 | Nominal + L2 | + g||w||_2^2, g tuned |
 | M6 | Nominal + turnover | + t||w - w_prev||_1, t tuned |
 | M7 | Nominal + LW | Ledoit-Wolf shrunk covariance in scenario generation (rescale residuals) |
@@ -56,7 +56,7 @@ Simulate Sharpe-difference test power at ~3,800 weeks using Exp 1 effect size (n
 Config + code frozen in git before OOS; data period disjoint from Exp 1; tuning rules and cap value fixed here; all models reported including losers; 0 retro-fitting of Exp 1.
 
 ## Open decisions
-1. Cap value 0.40 vs 0.30 (N = 12 -> 0.40 still allows concentration; 0.30 tighter).
+1. Cap value 0.40 vs 0.30 (N = 12 -> 0.40 still allows concentration; 0.30 tighter). **Decided 2026-12-18: 0.30.**
 2. H2 form: vs differently-penalised baselines (current) OR rule-based eps vs CV-tuned eps for the same norm.
 3. Primary universe: French 12 (current, best GICS match) vs 30 industries.
 4. Include M7 or drop to reduce model count.
@@ -64,7 +64,7 @@ Config + code frozen in git before OOS; data period disjoint from Exp 1; tuning 
 ## Pre-freeze status (2026-12-18, branch `exp2`, tag `exp2-freeze-candidate`; NOT frozen)
 Implementation: `exp2/src/` (imports the unchanged Exp 1 modules in `exp1/src/`), config `exp2/src/e2_config.py`,
 entry point `exp2/exp2.ipynb` (paired `exp2/exp2.py`). Details: `exp2/REPO_MAP.md`, `exp2/STATUS.md`.
-The open decisions above are left at their draft defaults (French 12, cap 0.40, H2 vs differently penalised baselines, keep M7).
+Decision 1 is settled (cap 0.30, 2026-12-18). Decisions 2-4 are still at their draft defaults (H2 vs differently penalised baselines, French 12, keep M7).
 
 **Conventions taken from the Exp 1 code** (used unchanged in Exp 2)
 - Objective λ·F1 + (1−λ)·F2 + 1e-6‖w‖², F1 = expected loss, F2 = CVaR₀.₀₅ of loss (λ = 0 means pure CVaR). Primary λ = 0.5.
@@ -76,10 +76,10 @@ The open decisions above are left at their draft defaults (French 12, cap 0.40, 
 - ε₀ and κ are updated on refit weeks only; seed 20261112 (as Exp 1).
 
 **Implementation choices not fixed by this design** (to confirm before freezing)
-- Tuning grids for M5 (g) and M6 (τ): 7 values, logspace(1e-4, 1e-1). Before 52 weeks of history: middle value. Re-pick at
+- Tuning grids for M5 (g) and M6 (τ): 7 values, logspace(1e-3, 1) (decided 2026-12-18; widened from the draft 1e-4..1e-1). Before 52 weeks of history: middle value. Re-pick at
   decisions 52, 104, …; ties go to the smaller penalty. Each grid value is its own weekly path (M6 penalises turnover against
   that path's drifted weights), and switching paths costs real turnover. In the Yahoo replication, g = 0.1 (the grid's upper edge)
-  was chosen in 52% of weeks, so the grid may be too narrow.
+  was chosen in 52% of weeks with the old grid, which is why it was widened.
 - H2 comparator = the better of M5/M6 by OOS net Sharpe (tie: M6), as drafted. This uses OOS data, unlike the "ex-ante rule" wording.
 - Regime dates: 1937-03-01..1938-06-30, 1973-01-01..1974-12-31, 1987-08-01..1987-12-31, 2000-03-01..2002-10-31.
 - M7: residual covariance shrunk to μI (Ledoit-Wolf 2004); residuals are linearly rescaled to that covariance, with the mean kept.
@@ -113,4 +113,4 @@ if ΔSharpe = 0.10 and ρ ≤ 0.9, or if ρ = 0.8. The co-primary rule in "Power
 French 30 takes about 2–3 times as long. Checkpoints every 200 decisions (see `exp2/runs/runtime_estimate.md`).
 
 **Confirmatory command** (only after the open decisions are settled and the freeze commit exists; run from `exp2/`):
-`source runs/thread_env.sh && source ../.venv/bin/activate && nohup papermill exp2.ipynb runs/french12_confirmatory.ipynb -p SOURCE french12 -p RUN_FRONT True -p CAP 0.40 -p OUT_DIR runs/french12_confirmatory --log-output > runs/french12_confirmatory.log 2>&1 &`
+`source runs/thread_env.sh && source ../.venv/bin/activate && nohup papermill exp2.ipynb runs/french12_confirmatory.ipynb -p SOURCE french12 -p RUN_FRONT True -p CAP 0.30 -p OUT_DIR runs/french12_confirmatory --log-output > runs/french12_confirmatory.log 2>&1 &`

@@ -66,11 +66,12 @@ class Config2:
     # ---------------- Possibility
     poss_gammas: tuple = tuple(round(0.05 * i, 2) for i in range(1, 20))
     poss_mc_draws: int = 400_000
-    cap: float = 0.40                         # OPEN decision 1: 0.40 vs 0.30 (M3 Poss-B-cap, M4 Nominal-cap)
+    cap: float = 0.30                         # decision 1, decided 2026-12-18: 0.30 (M3 Poss-B-cap, M4 Nominal-cap)
 
     # ---------------- tuned baselines (M5 L2, M6 turnover)
-    l2_grid: tuple = _logspace7()             # g in g*||w||_2^2
-    turn_grid: tuple = _logspace7()           # tau in tau*||w - w_prev_drifted||_1
+    # grids decided 2026-12-18: 7 log-spaced values 1e-3 .. 1 (was 1e-4 .. 1e-1; upper edge was binding)
+    l2_grid: tuple = _logspace7(-3, 0)        # g in g*||w||_2^2
+    turn_grid: tuple = _logspace7(-3, 0)      # tau in tau*||w - w_prev_drifted||_1
     tune_every: int = 52                      # re-pick every 52 decisions
     tune_lookback: int = 52                   # on the last 52 realised (past) weeks
     tune_init_index: int = 3                  # grid index used before 52 weeks of history (middle)

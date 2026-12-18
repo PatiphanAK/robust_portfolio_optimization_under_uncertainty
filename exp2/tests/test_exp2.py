@@ -187,7 +187,8 @@ def test_tuning_rule_past_only_end_to_end(mini):
         np.testing.assert_array_equal(W[n][:k0 + 1], W2[n][:k0 + 1])
     a, b = res["tuning"], res2["tuning"]
     pd.testing.assert_frame_equal(a.iloc[:k0 + 1], b.iloc[:k0 + 1])
-    assert not np.array_equal(W["Turn tau=0.0001"][k0 + 1:], W2["Turn tau=0.0001"][k0 + 1:])
+    t0 = grid_names(cfg)[1][0]
+    assert not np.array_equal(W[t0][k0 + 1:], W2[t0][k0 + 1:])
 
 
 # ---------------------------------------------------------------- Ledoit-Wolf scenarios (M7)
