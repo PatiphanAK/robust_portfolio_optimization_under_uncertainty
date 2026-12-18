@@ -57,12 +57,9 @@ Caveat: no Exp 1 outputs or price data are committed, so the *real* tables could
 ## 6. What you need to decide, then how to launch
 **Update 2026-12-18:** you set cap = 0.30 and widened the grid to 1e-3..1. The Yahoo replication was re-run with these settings (config `e6e57fde2e`). Results are non-confirmatory: H1 p = 0.030 (Holm 0.090), H2 0.91, H3 0.22 (Holm 0.45); nothing is rejected. The L2 tuner still chooses g = 1 (the new upper edge) in 43% of weeks and g = 0.001 (the lower edge) in 26%. The τ choices are spread over the grid. You decided to keep the 1e-3..1 grid for the freeze.
 
-Still to decide: open decisions 2-4 (H2 form, French 12 vs 30, keep M7). Also decide:
-- the H2 comparator rule (ex-post best vs a fixed choice);
-- whether turnover becomes co-primary given the power results;
-- `RUN_FRONT` (recommended `True`, because HV is a pre-registered secondary; the primary results are identical either way).
+**Frozen 2026-12-18 (your decision: keep all defaults):** H2 vs differently penalised baselines, French 12 primary, keep M7 (LW), H2 comparator = better of L2-tuned/Turn-tuned by OOS net Sharpe (tie: Turn-tuned), turnover secondary (not co-primary), `RUN_FRONT True`. Tagged `exp2-frozen`; the old `exp2-freeze-candidate` tag is superseded. The confirmatory run has **not** been started.
 
-Then edit `exp2/src/e2_config.py` if anything changes, commit, and tag the freeze (e.g. `exp2-frozen`). From `exp2/` run:
+To launch the confirmatory run, from `exp2/` on the `exp2-frozen` commit run:
 ```bash
 source runs/thread_env.sh && source ../.venv/bin/activate && nohup papermill exp2.ipynb runs/french12_confirmatory.ipynb -p SOURCE french12 -p RUN_FRONT True -p CAP 0.30 -p OUT_DIR runs/french12_confirmatory --log-output > runs/french12_confirmatory.log 2>&1 &
 ```

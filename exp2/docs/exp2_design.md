@@ -57,14 +57,14 @@ Config + code frozen in git before OOS; data period disjoint from Exp 1; tuning 
 
 ## Open decisions
 1. Cap value 0.40 vs 0.30 (N = 12 -> 0.40 still allows concentration; 0.30 tighter). **Decided 2026-12-18: 0.30.**
-2. H2 form: vs differently-penalised baselines (current) OR rule-based eps vs CV-tuned eps for the same norm.
-3. Primary universe: French 12 (current, best GICS match) vs 30 industries.
-4. Include M7 or drop to reduce model count.
+2. H2 form: vs differently-penalised baselines (current) OR rule-based eps vs CV-tuned eps for the same norm. **Decided 2026-12-18: draft default kept (vs differently-penalised baselines).**
+3. Primary universe: French 12 (current, best GICS match) vs 30 industries. **Decided 2026-12-18: draft default kept (French 12).**
+4. Include M7 or drop to reduce model count. **Decided 2026-12-18: draft default kept (keep M7).**
 
 ## Pre-freeze status (2026-12-18, branch `exp2`, tag `exp2-freeze-candidate`; NOT frozen)
 Implementation: `exp2/src/` (imports the unchanged Exp 1 modules in `exp1/src/`), config `exp2/src/e2_config.py`,
 entry point `exp2/exp2.ipynb` (paired `exp2/exp2.py`). Details: `exp2/REPO_MAP.md`, `exp2/STATUS.md`.
-Decision 1 is settled (cap 0.30, 2026-12-18). Decisions 2-4 are still at their draft defaults (H2 vs differently penalised baselines, French 12, keep M7).
+All open decisions are settled (2026-12-18): cap 0.30; decisions 2-4 at their draft defaults (H2 vs differently penalised baselines, French 12, keep M7). Design frozen at tag `exp2-frozen`.
 
 **Conventions taken from the Exp 1 code** (used unchanged in Exp 2)
 - Objective λ·F1 + (1−λ)·F2 + 1e-6‖w‖², F1 = expected loss, F2 = CVaR₀.₀₅ of loss (λ = 0 means pure CVaR). Primary λ = 0.5.
@@ -83,6 +83,7 @@ Decision 1 is settled (cap 0.30, 2026-12-18). Decisions 2-4 are still at their d
   With 1e-3..1 the L2 tuner still picks an edge (g = 1 in 43% of weeks, g = 0.001 in 26%);
   **kept as final for the freeze (decided 2026-12-18)**; edge choices are reported, not re-tuned.
 - H2 comparator = the better of M5/M6 by OOS net Sharpe (tie: M6), as drafted. This uses OOS data, unlike the "ex-ante rule" wording.
+  **Kept as drafted (decided 2026-12-18).**
 - Regime dates: 1937-03-01..1938-06-30, 1973-01-01..1974-12-31, 1987-08-01..1987-12-31, 2000-03-01..2002-10-31.
 - M7: residual covariance shrunk to μI (Ledoit-Wolf 2004); residuals are linearly rescaled to that covariance, with the mean kept.
 - French weeks: Σ log(1 + r_day) per W-FRI week; a week without trading is dropped (1933-03-10); the partial week after 2003-12-31 is dropped.
@@ -109,7 +110,7 @@ Decision 1 is settled (cap 0.30, 2026-12-18). Decisions 2-4 are still at their d
 
 With t₅ returns at ρ = 0.9 the values are about the same (0.74 / 0.40 at α/3), and the size at ΔSharpe = 0 is 0.012 at α/3 and 0.052 at α.
 Observed corr(net M0, net M1) on the Exp 1 sample is 0.958. At ρ ≈ 0.95, power is ≥ 0.6 for both effect sizes. Power is below 0.6
-if ΔSharpe = 0.10 and ρ ≤ 0.9, or if ρ = 0.8. The co-primary rule in "Power check" is left to the user.
+if ΔSharpe = 0.10 and ρ ≤ 0.9, or if ρ = 0.8. The co-primary rule in "Power check" is left to the user. **Decided 2026-12-18: turnover stays secondary (default); primary family unchanged. Confirmatory run uses `RUN_FRONT=True`.**
 
 **Runtime estimate (French 12, 1 thread):** about 17–22 min with `RUN_FRONT=False`, or 47–60 min with `RUN_FRONT=True`.
 French 30 takes about 2–3 times as long. Checkpoints every 200 decisions (see `exp2/runs/runtime_estimate.md`).
